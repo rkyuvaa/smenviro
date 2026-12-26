@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="SM Enviro Solution">
-  <rect width="32" height="32" rx="4" fill="#24503B"/>
-  <path d="M6 22 L12 10 L18 22 Z" fill="#C9A66B"/>
-  <path d="M14 22 L20 12 L26 22 Z" fill="#F3F4F0" opacity="0.9"/>
-  <rect x="6" y="24" width="20" height="2.5" fill="#E06A1F"/>
-</svg>
