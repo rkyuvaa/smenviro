@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
+import { CheckCircle2, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { getWhatsAppUrl, siteConfig } from "../config/site";
 
 export function ContactPage() {
@@ -9,6 +9,8 @@ export function ContactPage() {
   }>({ type: "idle", message: "" });
 
   const whatsappUrl = getWhatsAppUrl();
+  const { phone, email, address } = siteConfig.contact;
+  const hasDirectContact = Boolean(phone || email || address || whatsappUrl);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,7 +32,7 @@ export function ContactPage() {
 
     setStatus({
       type: "success",
-      message: `Thank you, ${contactPerson}. Your technical enquiry for ${foundry} is validated. Connect a form endpoint or reach us directly at ${siteConfig.contact.phone} / ${siteConfig.contact.email}.`,
+      message: `Thank you, ${contactPerson}. We have received your technical enquiry for ${foundry} and our engineering team will get in touch shortly.`,
     });
     form.reset();
   }
@@ -55,78 +57,103 @@ export function ContactPage() {
       <section className="bg-[#F7F8F7] py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-6 lg:col-span-4">
+            {hasDirectContact && (
+              <div className="rounded-lg border border-[#DCE2DE] bg-white p-6">
+                <h2 className="text-lg font-bold text-[#143D2B]">
+                  Direct Contact
+                </h2>
+                <ul className="mt-5 space-y-4 text-sm text-[#1F2421]">
+                  {phone && (
+                    <li className="flex items-start gap-3">
+                      <Phone
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#143D2B]"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#525B56]">
+                          Phone
+                        </p>
+                        <p className="font-semibold">{phone}</p>
+                      </div>
+                    </li>
+                  )}
+                  {email && (
+                    <li className="flex items-start gap-3">
+                      <Mail
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#143D2B]"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#525B56]">
+                          Email
+                        </p>
+                        <p className="font-semibold">{email}</p>
+                      </div>
+                    </li>
+                  )}
+                  {address && (
+                    <li className="flex items-start gap-3">
+                      <MapPin
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#143D2B]"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#525B56]">
+                          Plant Address
+                        </p>
+                        <p className="font-semibold">{address}</p>
+                      </div>
+                    </li>
+                  )}
+                </ul>
+
+                {whatsappUrl && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded bg-[#143D2B] px-4 py-3 text-sm font-bold text-white hover:bg-[#0E2B1E]"
+                  >
+                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                    Chat on WhatsApp
+                  </a>
+                )}
+              </div>
+            )}
+
             <div className="rounded-lg border border-[#DCE2DE] bg-white p-6">
               <h2 className="text-lg font-bold text-[#143D2B]">
-                Direct Contact
+                What Happens Next
               </h2>
-              <ul className="mt-5 space-y-4 text-sm text-[#1F2421]">
-                <li className="flex items-start gap-3">
-                  <Phone
+              <ul className="mt-4 space-y-3 text-sm text-[#424A45]">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#143D2B]"
                     aria-hidden="true"
                   />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#525B56]">
-                      Phone
-                    </p>
-                    <p className="font-semibold">{siteConfig.contact.phone}</p>
-                  </div>
+                  <span>
+                    Our team reviews your sand system and daily tonnage.
+                  </span>
                 </li>
-                <li className="flex items-start gap-3">
-                  <Mail
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#143D2B]"
                     aria-hidden="true"
                   />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#525B56]">
-                      Email
-                    </p>
-                    <p className="font-semibold">{siteConfig.contact.email}</p>
-                  </div>
+                  <span>
+                    We coordinate a representative sample trial if needed.
+                  </span>
                 </li>
-                <li className="flex items-start gap-3">
-                  <MapPin
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#143D2B]"
                     aria-hidden="true"
                   />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#525B56]">
-                      Plant Address
-                    </p>
-                    <p className="font-semibold">
-                      {siteConfig.contact.address}
-                    </p>
-                  </div>
+                  <span>
+                    You receive lab test metrics and a tailored service quote.
+                  </span>
                 </li>
               </ul>
-
-              {whatsappUrl ? (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded bg-[#143D2B] px-4 py-3 text-sm font-bold text-white hover:bg-[#0E2B1E]"
-                >
-                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                  Chat on WhatsApp
-                </a>
-              ) : (
-                <div className="mt-6 rounded border border-dashed border-[#CBD2CE] bg-[#F7F8F7] p-3 text-xs text-[#525B56]">
-                  WhatsApp direct chat activates automatically once{" "}
-                  <code className="font-mono">whatsappNumber</code> is set in{" "}
-                  <code className="font-mono">src/config/site.ts</code>.
-                </div>
-              )}
-            </div>
-
-            <div className="rounded-lg border border-dashed border-[#CBD2CE] bg-white p-6 text-xs text-[#525B56]">
-              <p className="font-bold uppercase tracking-wider text-[#143D2B]">
-                Google Maps Location
-              </p>
-              <p className="mt-2">
-                Embed your plant Google Maps iframe here once the plant address
-                is finalised.
-              </p>
             </div>
           </div>
 

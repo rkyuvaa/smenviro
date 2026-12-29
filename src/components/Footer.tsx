@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
-import { Mail, MapPin, Phone, MessageSquare } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone, MessageSquare } from "lucide-react";
 import { getWhatsAppUrl, siteConfig } from "../config/site";
 
 export function Footer() {
   const whatsappUrl = getWhatsAppUrl();
+  const { phone, email, address } = siteConfig.contact;
+  const hasDirectContact = Boolean(phone || email || address);
 
   return (
     <footer className="border-t border-white/10 bg-[#1F2421] text-white">
@@ -63,7 +65,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/projects" className="hover:text-white">
-                  Projects &amp; Resources
+                  Sample Trials &amp; Resources
                 </Link>
               </li>
             </ul>
@@ -81,17 +83,17 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/solutions" className="hover:text-white">
-                  Foundry Waste Management
+                  Foundry Waste Processing
                 </Link>
               </li>
               <li>
                 <Link to="/solutions" className="hover:text-white">
-                  Sand Processing &amp; Testing
+                  Sand Quality Testing
                 </Link>
               </li>
               <li>
                 <Link to="/solutions" className="hover:text-white">
-                  Reclamation Plant Setup
+                  Reclamation Plant Solutions
                 </Link>
               </li>
             </ul>
@@ -99,28 +101,60 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider text-[#84CC16]">
-              Contact
+              {hasDirectContact ? "Contact" : "Enquiries"}
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-white/80">
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#84CC16]" aria-hidden="true" />
-                <span>{siteConfig.contact.phone}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#84CC16]" aria-hidden="true" />
-                <span>{siteConfig.contact.email}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#84CC16]" aria-hidden="true" />
-                <span>{siteConfig.contact.address}</span>
-              </li>
-            </ul>
+            {hasDirectContact ? (
+              <ul className="mt-4 space-y-3 text-sm text-white/80">
+                {phone && (
+                  <li className="flex items-start gap-2.5">
+                    <Phone
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#84CC16]"
+                      aria-hidden="true"
+                    />
+                    <span>{phone}</span>
+                  </li>
+                )}
+                {email && (
+                  <li className="flex items-start gap-2.5">
+                    <Mail
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#84CC16]"
+                      aria-hidden="true"
+                    />
+                    <span>{email}</span>
+                  </li>
+                )}
+                {address && (
+                  <li className="flex items-start gap-2.5">
+                    <MapPin
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#84CC16]"
+                      aria-hidden="true"
+                    />
+                    <span>{address}</span>
+                  </li>
+                )}
+              </ul>
+            ) : (
+              <div className="mt-4 space-y-3 text-sm text-white/80">
+                <p>
+                  Submit your sand system details to request a sample trial or
+                  technical quote.
+                </p>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#84CC16] hover:underline"
+                >
+                  Open Enquiry Form
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            )}
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.
+            &copy; {new Date().getFullYear()} {siteConfig.companyName}. All
+            rights reserved.
           </p>
           <p>Green sand reclamation &amp; foundry resource recovery.</p>
         </div>

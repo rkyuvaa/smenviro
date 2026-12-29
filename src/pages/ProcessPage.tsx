@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { PhotoSlot } from "../components/PhotoSlot";
+import { LabVerificationCard } from "../components/EngineeringVisuals";
 import { labParameters, processSteps } from "../data/foundryData";
 
 export function ProcessPage() {
@@ -49,11 +49,6 @@ export function ProcessPage() {
             </div>
 
             <aside className="space-y-6 lg:col-span-4">
-              <PhotoSlot
-                label="Reclamation plant scrubbing & air classification line"
-                fileHint="images/process-line.jpg"
-                className="min-h-[280px]"
-              />
               <div className="rounded-lg border border-[#DCE2DE] bg-[#143D2B] p-6 text-white">
                 <h3 className="text-lg font-bold text-white">
                   Request a Sample Trial
@@ -70,6 +65,7 @@ export function ProcessPage() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
+              <LabVerificationCard />
             </aside>
           </div>
         </div>

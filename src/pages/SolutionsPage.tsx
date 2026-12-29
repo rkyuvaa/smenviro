@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { PhotoSlot } from "../components/PhotoSlot";
 import { solutions } from "../data/foundryData";
 
 export function SolutionsPage() {
@@ -23,17 +22,13 @@ export function SolutionsPage() {
       </section>
 
       <section className="bg-[#F7F8F7] py-16">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           {solutions.map((item, idx) => (
             <div
               key={item.id}
-              className="grid gap-8 rounded-lg border border-[#DCE2DE] bg-white p-6 md:p-8 lg:grid-cols-12 lg:items-center"
+              className="flex flex-col justify-between rounded-lg border border-[#DCE2DE] bg-white p-6 md:p-8"
             >
-              <div
-                className={`lg:col-span-7 ${
-                  idx % 2 === 1 ? "lg:order-2" : ""
-                }`}
-              >
+              <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#4D7C0F]">
                   0{idx + 1} / Service Portfolio
                 </span>
@@ -43,7 +38,7 @@ export function SolutionsPage() {
                 <p className="mt-3 text-base leading-relaxed text-[#424A45]">
                   {item.summary}
                 </p>
-                <ul className="mt-5 space-y-2.5 text-sm text-[#1F2421]">
+                <ul className="mt-5 space-y-2.5 border-t border-[#E6EAE7] pt-5 text-sm text-[#1F2421]">
                   {item.details.map((detail) => (
                     <li key={detail} className="flex items-start gap-2.5">
                       <CheckCircle2
@@ -54,26 +49,15 @@ export function SolutionsPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 rounded bg-[#84CC16] px-5 py-2.5 text-sm font-bold text-[#143D2B] hover:bg-[#95dc2b]"
-                  >
-                    Enquire About {item.title}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
               </div>
-              <div
-                className={`lg:col-span-5 ${
-                  idx % 2 === 1 ? "lg:order-1" : ""
-                }`}
-              >
-                <PhotoSlot
-                  label={item.photoLabel}
-                  fileHint={item.photoFile}
-                  className="min-h-[240px]"
-                />
+              <div className="mt-6">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 rounded bg-[#84CC16] px-5 py-2.5 text-sm font-bold text-[#143D2B] hover:bg-[#95dc2b]"
+                >
+                  Enquire About {item.title}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           ))}

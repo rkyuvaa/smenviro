@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { PhotoSlot } from "../components/PhotoSlot";
+import { SandGrainComparison } from "../components/EngineeringVisuals";
 import { businessModels } from "../data/foundryData";
 
 export function AboutPage() {
@@ -52,11 +52,7 @@ export function AboutPage() {
             </ul>
           </div>
           <div className="lg:col-span-6">
-            <PhotoSlot
-              label="SM Enviro Solution plant facility and operations team"
-              fileHint="images/about-plant.jpg"
-              className="min-h-[280px]"
-            />
+            <SandGrainComparison />
           </div>
         </div>
       </section>

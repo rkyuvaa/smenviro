@@ -13,7 +13,11 @@ import {
   Truck,
   Wind,
 } from "lucide-react";
-import { PhotoSlot } from "../components/PhotoSlot";
+import {
+  LabVerificationCard,
+  ReclamationHeroDiagram,
+  SandGrainComparison,
+} from "../components/EngineeringVisuals";
 import { Reveal } from "../components/Reveal";
 import {
   industriesServed,
@@ -77,12 +81,7 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <PhotoSlot
-              dark
-              label="Full-width green sand reclamation plant & foundry machinery"
-              fileHint="images/hero-plant.jpg"
-              className="min-h-[300px] lg:min-h-[360px]"
-            />
+            <ReclamationHeroDiagram />
           </div>
         </div>
       </section>
@@ -123,11 +122,11 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] p-6">
+              <div className="space-y-4 rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] p-6">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#143D2B]">
                   Sand Transformation
                 </p>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div className="rounded border border-[#2E3531]/20 bg-[#1F2421] p-4 text-white">
                     <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
                       Input
@@ -153,11 +152,7 @@ export function HomePage() {
                     </p>
                   </div>
                 </div>
-                <PhotoSlot
-                  label="Used black green sand vs. clean reclaimed silica sand side by side"
-                  fileHint="images/sand-comparison.jpg"
-                  className="mt-4 min-h-[180px]"
-                />
+                <SandGrainComparison />
               </div>
             </div>
           </Reveal>
@@ -293,11 +288,7 @@ export function HomePage() {
                 Every reclaimed lot is tested in our sand laboratory so your
                 foundry team has clear, verifiable data before pouring.
               </p>
-              <PhotoSlot
-                label="Sand testing laboratory (AFS sieve shaker, methylene blue & LOI)"
-                fileHint="images/sand-lab.jpg"
-                className="mt-6 min-h-[220px]"
-              />
+              <LabVerificationCard />
             </div>
 
             <div className="lg:col-span-8">
@@ -366,13 +357,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section 07 — Project Portfolio */}
+      {/* Section 07 — Sample Trial Assurance */}
       <section className="border-t border-[#E2E6E3] bg-[#F7F8F7] py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6">
+          <Reveal className="grid gap-10 rounded-xl border border-[#DCE2DE] bg-white p-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
               <p className="text-xs font-bold uppercase tracking-wider text-[#4D7C0F]">
-                Projects &amp; Trials
+                Trial-First Approach
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#1F2421] sm:text-3xl">
                 Proven Through Sample Trials Before Full Commitment
@@ -380,32 +371,34 @@ export function HomePage() {
               <p className="mt-4 text-base leading-relaxed text-[#424A45]">
                 Results depend on your sand system, bentonite ratio, and core
                 binders. That is why every engagement begins with a representative
-                sample trial and a documented lab comparison.
+                sample trial and a documented laboratory comparison.
               </p>
-              <div className="mt-6 flex items-center gap-3 rounded border border-[#DCE2DE] bg-white p-4">
-                <ShieldCheck
-                  className="h-6 w-6 shrink-0 text-[#143D2B]"
-                  aria-hidden="true"
-                />
-                <p className="text-sm text-[#1F2421]">
-                  Add verified plant installation photos and customer trial
-                  summaries on the{" "}
-                  <Link
-                    to="/projects"
-                    className="font-semibold text-[#143D2B] underline"
-                  >
-                    Projects &amp; Resources
-                  </Link>{" "}
-                  page.
-                </p>
-              </div>
             </div>
-            <div className="lg:col-span-6">
-              <PhotoSlot
-                label="Completed reclamation plant installation or foundry trial batch"
-                fileHint="images/project-installation.jpg"
-                className="min-h-[240px]"
-              />
+            <div className="lg:col-span-5">
+              <div className="rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] p-5">
+                <div className="flex items-start gap-3">
+                  <ShieldCheck
+                    className="mt-0.5 h-6 w-6 shrink-0 text-[#143D2B]"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-sm font-bold text-[#1F2421]">
+                      Verify Before You Scale
+                    </p>
+                    <p className="mt-1 text-sm text-[#424A45]">
+                      Review sample preparation guidelines and test report
+                      parameters before sending your spent sand.
+                    </p>
+                    <Link
+                      to="/projects"
+                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#143D2B] hover:text-[#4D7C0F]"
+                    >
+                      View Trial Guidelines
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>

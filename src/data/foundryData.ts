@@ -132,7 +132,7 @@ export const solutions: SolutionItem[] = [
       "Batch-verified against AFS, clay, LOI, and moisture targets",
     ],
     photoLabel: "Green sand reclamation line and scrubbing unit",
-    photoFile: "images/reclamation-line.jpg",
+    photoFile: "images/hero-plant.png",
   },
   {
     id: "foundry-waste-processing",
@@ -145,7 +145,7 @@ export const solutions: SolutionItem[] = [
       "Lower spent-sand hauling, storage, and landfill disposal burden",
     ],
     photoLabel: "Spent foundry sand intake and magnetic separation",
-    photoFile: "images/waste-processing.jpg",
+    photoFile: "images/sand-comparison.png",
   },
   {
     id: "sand-quality-testing",
@@ -158,7 +158,7 @@ export const solutions: SolutionItem[] = [
       "Lot-wise test documentation delivered with returned sand",
     ],
     photoLabel: "Foundry sand testing laboratory equipment",
-    photoFile: "images/sand-lab.jpg",
+    photoFile: "images/sand-lab.png",
   },
   {
     id: "reclamation-plant-solutions",
@@ -167,11 +167,11 @@ export const solutions: SolutionItem[] = [
       "Flexible engagement models—from off-site job-work reclamation and tested sand supply to in-house plant guidance.",
     details: [
       "Job-work reclamation: we process your spent sand and return it",
-      "Reclaimed sand supply: tested sand delivered in [bags or bulk]",
+      "Reclaimed sand supply: tested sand delivered to your foundry specifications",
       "Plant guidance: technical support for setting up on-site reclamation",
     ],
     photoLabel: "Reclaimed silica sand ready for dispatch",
-    photoFile: "images/reclaimed-dispatch.jpg",
+    photoFile: "images/sand-comparison.png",
   },
 ];
 
@@ -189,7 +189,7 @@ export const businessModels = [
   {
     title: "Reclaimed Sand Supply",
     description:
-      "Consistent, lab-checked reclaimed silica sand supplied in [bags or bulk] to supplement your moulding or core shop.",
+      "Consistent, lab-checked reclaimed silica sand supplied to supplement your moulding or core shop.",
   },
   {
     title: "Plant Guidance",
